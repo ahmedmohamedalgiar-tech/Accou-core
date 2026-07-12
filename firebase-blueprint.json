@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "Course": {
+      "title": "Course",
+      "description": "Represents an educational course in the platform.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the course." },
+        "nameAr": { "type": "string", "minLength": 2, "maxLength": 100, "description": "Course name in Arabic." },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 100, "description": "Course name in English." },
+        "descriptionAr": { "type": "string", "maxLength": 500, "description": "Course description in Arabic." },
+        "descriptionEn": { "type": "string", "maxLength": 500, "description": "Course description in English." },
+        "order": { "type": "number", "description": "Display order." }
+      },
+      "required": ["id", "nameAr", "nameEn"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Represents a lesson belonging to a course, containing a YouTube URL.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the lesson." },
+        "courseId": { "type": "string", "description": "The parent course ID." },
+        "titleAr": { "type": "string", "minLength": 2, "maxLength": 100, "description": "Lesson title in Arabic." },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 100, "description": "Lesson title in English." },
+        "videoUrl": { "type": "string", "maxLength": 200, "description": "YouTube URL of the lesson." },
+        "order": { "type": "number", "description": "Display order of the lesson (1 to 8)." }
+      },
+      "required": ["id", "courseId", "titleAr", "titleEn", "videoUrl", "order"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Represents a student user with login credentials and course access.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique document ID (same as code)." },
+        "code": { "type": "string", "minLength": 3, "maxLength": 20, "description": "The student code (e.g. STU-101)." },
+        "password": { "type": "string", "minLength": 4, "maxLength": 30, "description": "The login password." },
+        "nameAr": { "type": "string", "minLength": 2, "maxLength": 100, "description": "Student's Arabic name." },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 100, "description": "Student's English name." },
+        "enrolledCourses": { "type": "array", "description": "Array of Course IDs this student has access to." },
+        "createdAt": { "type": "string", "description": "Creation timestamp." }
+      },
+      "required": ["id", "code", "password", "nameAr", "nameEn", "enrolledCourses"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Global administration settings and platform properties.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Always 'admin' or 'global'." },
+        "adminPassword": { "type": "string", "minLength": 4, "maxLength": 30, "description": "The password for admin dashboard." },
+        "platformNameAr": { "type": "string", "maxLength": 100, "description": "Platform name in Arabic." },
+        "platformNameEn": { "type": "string", "maxLength": 100, "description": "Platform name in English." },
+        "announcementAr": { "type": "string", "maxLength": 1000, "description": "Announcement bar message in Arabic." },
+        "announcementEn": { "type": "string", "maxLength": 1000, "description": "Announcement bar message in English." }
+      },
+      "required": ["id", "adminPassword"]
+    }
+  },
+  "firestore": {
+    "courses/{courseId}": {
+      "schema": "Course",
+      "description": "Collection of courses in ACCOU-CORE."
+    },
+    "lessons/{lessonId}": {
+      "schema": "Lesson",
+      "description": "Collection of lessons."
+    },
+    "students/{studentId}": {
+      "schema": "Student",
+      "description": "Registered students."
+    },
+    "settings/{settingsId}": {
+      "schema": "Settings",
+      "description": "Global config and admin secrets."
+    }
+  }
+}

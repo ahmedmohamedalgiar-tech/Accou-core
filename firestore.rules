@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow all read and write operations to enable full-stack server communication via the Web SDK
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

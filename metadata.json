@@ -1,0 +1,8 @@
+{
+  "name": "ACCOU-CORE",
+  "description": "An advanced, bilingual educational platform for course management, customized video playing, and student administration supporting English and Arabic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
